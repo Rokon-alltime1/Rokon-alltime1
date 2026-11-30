@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 850 246" width="850" height="246" role="img" aria-label="About Rokon Profile Card">
+  <defs>
+    <linearGradient id="cardBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0B1120" />
+      <stop offset="100%" stop-color="#111827" />
+    </linearGradient>
+    <linearGradient id="cardBorder" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.4" />
+      <stop offset="50%" stop-color="#818CF8" stop-opacity="0.35" />
+      <stop offset="100%" stop-color="#34D399" stop-opacity="0.4" />
+    </linearGradient>
+    <style>
+      .sans { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; }
+      .mono { font-family: 'JetBrains Mono', 'Fira Code', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace; }
+    </style>
+  </defs>
+
+  <rect x="1" y="1" width="848" height="244" rx="16" fill="url(#cardBg)" stroke="url(#cardBorder)" stroke-width="1.3" />
+
+  <!-- Top Bar -->
+  <path d="M 1 17 Q 1 1 17 1 L 833 1 Q 849 1 849 17 L 849 38 L 1 38 Z" fill="#131C2E" />
+  <circle cx="24" cy="20" r="5" fill="#FF5F56" />
+  <circle cx="42" cy="20" r="5" fill="#FFBD2E" />
+  <circle cx="60" cy="20" r="5" fill="#27C93F" />
+  <text x="425" y="24" class="mono" fill="#94A3B8" font-size="11.5" font-weight="600" text-anchor="middle">rokon.profile.js</text>
+  <rect x="762" y="10" width="66" height="19" rx="5" fill="#1E293B" />
+  <text x="795" y="23" class="mono" fill="#7DD3FC" font-size="10" font-weight="600" text-anchor="middle">ES2026</text>
+  <line x1="1" y1="38" x2="849" y2="38" stroke="#1E293B" stroke-width="1.2" />
+
+  <!-- Left Code Editor Panel -->
+  <g class="mono" font-size="12.5">
+    <text x="24" y="68" fill="#475569">01</text>
+    <text x="54" y="68" fill="#C084FC">const <tspan fill="#38BDF8">rokon</tspan> <tspan fill="#94A3B8">=</tspan> <tspan fill="#E2E8F0">{</tspan></text>
+
+    <text x="24" y="92" fill="#475569">02</text>
+    <text x="70" y="92" fill="#7DD3FC">handle<tspan fill="#94A3B8">:</tspan>   <tspan fill="#34D399">"@Rokon-alltime1"</tspan><tspan fill="#94A3B8">,</tspan></text>
+
+    <text x="24" y="116" fill="#475569">03</text>
+    <text x="70" y="116" fill="#7DD3FC">focus<tspan fill="#94A3B8">:</tspan>    <tspan fill="#E2E8F0">[</tspan><tspan fill="#FDE68A">"Front-End UI"</tspan><tspan fill="#94A3B8">, </tspan><tspan fill="#FDE68A">"Responsive Design"</tspan><tspan fill="#E2E8F0">],</tspan></text>
+
+    <text x="24" y="140" fill="#475569">04</text>
+    <text x="70" y="140" fill="#7DD3FC">toolkit<tspan fill="#94A3B8">:</tspan>  <tspan fill="#E2E8F0">[</tspan><tspan fill="#FDE68A">"HTML5"</tspan><tspan fill="#94A3B8">, </tspan><tspan fill="#FDE68A">"CSS3"</tspan><tspan fill="#94A3B8">, </tspan><tspan fill="#FDE68A">"JavaScript"</tspan><tspan fill="#94A3B8">, </tspan><tspan fill="#FDE68A">"Bootstrap 5"</tspan><tspan fill="#E2E8F0">],</tspan></text>
+
+    <text x="24" y="164" fill="#475569">05</text>
+    <text x="70" y="164" fill="#7DD3FC">craft<tspan fill="#94A3B8">:</tspan>    <tspan fill="#34D399">"Clean layouts, sharp typography &amp; smooth UX"</tspan><tspan fill="#94A3B8">,</tspan></text>
+
+    <text x="24" y="188" fill="#475569">06</text>
+    <text x="70" y="188" fill="#7DD3FC">learning<tspan fill="#94A3B8">:</tspan> <tspan fill="#34D399">"Modern web architecture &amp; interactive UI"</tspan></text>
+
+    <text x="24" y="212" fill="#475569">07</text>
+    <text x="54" y="212" fill="#E2E8F0">};</text>
+  </g>
+
+  <!-- Vertical Divider -->
+  <line x1="566" y1="54" x2="566" y2="228" stroke="#1E293B" stroke-width="1.2" />
+
+  <!-- Right Highlights Panel -->
+  <text x="588" y="68" class="sans" fill="#94A3B8" font-size="11" font-weight="700" letter-spacing="1.2">PROFILE SNAPSHOT</text>
+
+  <!-- Highlight 1 -->
+  <rect x="588" y="82" width="236" height="44" rx="10" fill="#131C2E" stroke="#1E293B" stroke-width="1" />
+  <rect x="588" y="90" width="3.5" height="28" rx="1.75" fill="#38BDF8" />
+  <text x="604" y="101" class="sans" fill="#F8FAFC" font-size="12.5" font-weight="700">Responsive Web Craft</text>
+  <text x="604" y="117" class="sans" fill="#94A3B8" font-size="11">Mobile-first landing pages &amp; UI</text>
+
+  <!-- Highlight 2 -->
+  <rect x="588" y="135" width="236" height="44" rx="10" fill="#131C2E" stroke="#1E293B" stroke-width="1" />
+  <rect x="588" y="143" width="3.5" height="28" rx="1.75" fill="#818CF8" />
+  <text x="604" y="154" class="sans" fill="#F8FAFC" font-size="12.5" font-weight="700">Core Web Foundations</text>
+  <text x="604" y="170" class="sans" fill="#94A3B8" font-size="11">HTML5 · CSS3 · JavaScript · Bootstrap</text>
+
+  <!-- Highlight 3 -->
+  <rect x="588" y="188" width="236" height="44" rx="10" fill="#131C2E" stroke="#1E293B" stroke-width="1" />
+  <rect x="588" y="196" width="3.5" height="28" rx="1.75" fill="#34D399" />
+  <text x="604" y="207" class="sans" fill="#F8FAFC" font-size="12.5" font-weight="700">Open Source Builder</text>
+  <text x="604" y="223" class="sans" fill="#94A3B8" font-size="11">8 public repos · Active since 2021</text>
+</svg>
