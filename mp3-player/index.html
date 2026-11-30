@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PulseWave MP3 Player — @Rokon-alltime1</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Ambient Background Orbs -->
+  <div class="bg-orb orb-1" aria-hidden="true"></div>
+  <div class="bg-orb orb-2" aria-hidden="true"></div>
+  <div class="bg-orb orb-3" aria-hidden="true"></div>
+
+  <div class="app-shell">
+    <!-- Top Header -->
+    <header class="top-header hover-section">
+      <div class="brand">
+        <div class="brand-badge" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M9 18V5l12-2v13" />
+            <circle cx="6" cy="18" r="3" />
+            <circle cx="18" cy="16" r="3" />
+          </svg>
+        </div>
+        <div>
+          <h1>PulseWave <span class="accent-text">MP3 Player</span></h1>
+          <p class="subtitle">Built by <a href="https://github.com/Rokon-alltime1" target="_blank" rel="noopener">@Rokon-alltime1</a> · Play demo tracks or drop your own MP3s</p>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <label class="upload-btn" for="fileInput" title="Upload MP3, WAV, OGG, or M4A files">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+            <polyline points="17 8 12 3 7 8" />
+            <line x1="12" y1="3" x2="12" y2="15" />
+          </svg>
+          <span>Add MP3s</span>
+        </label>
+        <input id="fileInput" type="file" accept="audio/*,.mp3,.wav,.ogg,.m4a,.flac" multiple hidden />
+
+        <a class="github-btn" href="https://github.com/Rokon-alltime1/Rokon-alltime1" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
+            <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/>
+          </svg>
+          <span>GitHub</span>
+        </a>
+      </div>
+    </header>
+
+    <!-- Main 2-Column Workspace -->
+    <main class="player-grid">
+      <!-- Left Column: Player Deck -->
+      <section class="player-card hover-section" aria-label="Now Playing Deck">
+        <div class="now-playing-top">
+          <span class="status-pill" id="playbackStatus">
+            <span class="status-dot"></span>
+            <span id="statusText">READY TO PLAY</span>
+          </span>
+          <div class="speed-group" role="group" aria-label="Playback Speed">
+            <button class="speed-btn" data-speed="0.75" type="button">0.75x</button>
+            <button class="speed-btn active" data-speed="1" type="button">1x</button>
+            <button class="speed-btn" data-speed="1.25" type="button">1.25x</button>
+            <button class="speed-btn" data-speed="1.5" type="button">1.5x</button>
+          </div>
+        </div>
+
+        <!-- Rotating Vinyl / Artwork -->
+        <div class="artwork-stage">
+          <div class="vinyl-disc" id="vinylDisc">
+            <div class="vinyl-grooves"></div>
+            <div class="vinyl-label" id="vinylLabel">
+              <svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M9 18V5l12-2v13" />
+                <circle cx="6" cy="18" r="3" />
+                <circle cx="18" cy="16" r="3" />
+              </svg>
+            </div>
+            <div class="vinyl-spindle"></div>
+          </div>
+        </div>
+
+        <!-- Track Metadata -->
+        <div class="track-meta">
+          <h2 id="trackTitle">Midnight Horizon</h2>
+          <p id="trackArtist">PulseWave Synth · Demo Track</p>
+        </div>
+
+        <!-- Live Audio Spectrum Visualizer -->
+        <div class="visualizer-box">
+          <canvas id="visualizerCanvas" width="460" height="84" aria-label="Audio Frequency Visualizer"></canvas>
+        </div>
+
+        <!-- Seek Progress Bar -->
+        <div class="progress-section">
+          <span class="time-label" id="currentTime">0:00</span>
+          <input id="seekBar" class="range-slider seek-slider" type="range" min="0" max="100" value="0" step="0.1" aria-label="Seek track position" />
+          <span class="time-label" id="totalDuration">0:00</span>
+        </div>
+
+        <!-- Transport Controls -->
+        <div class="controls-row">
+          <button id="shuffleBtn" class="icon-btn" type="button" title="Shuffle" aria-pressed="false">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="16 3 21 3 21 8" />
+              <line x1="4" y1="20" x2="21" y2="3" />
+              <polyline points="21 16 21 21 16 21" />
+              <line x1="15" y1="15" x2="21" y2="21" />
+              <line x1="4" y1="4" x2="9" y2="9" />
+            </svg>
+          </button>
+
+          <button id="prevBtn" class="icon-btn" type="button" title="Previous Track (P)">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
+              <path d="M6 6h2v12H6zm3.5 6 8.5 6V6z" />
+            </svg>
+          </button>
+
+          <button id="rewindBtn" class="icon-btn subtle" type="button" title="Back 5s">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M11 17l-5-5 5-5" />
+              <path d="M18 17l-5-5 5-5" />
+            </svg>
+          </button>
+
+          <button id="playPauseBtn" class="play-btn" type="button" title="Play / Pause (Space)">
+            <svg id="playIcon" viewBox="0 0 24 24" width="26" height="26" fill="currentColor">
+              <polygon points="7 4 20 12 7 20 7 4" />
+            </svg>
+            <svg id="pauseIcon" viewBox="0 0 24 24" width="26" height="26" fill="currentColor" hidden>
+              <rect x="6" y="4" width="4" height="16" rx="1" />
+              <rect x="14" y="4" width="4" height="16" rx="1" />
+            </svg>
+          </button>
+
+          <button id="forwardBtn" class="icon-btn subtle" type="button" title="Forward 5s">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M13 17l5-5-5-5" />
+              <path d="M6 17l5-5-5-5" />
+            </svg>
+          </button>
+
+          <button id="nextBtn" class="icon-btn" type="button" title="Next Track (N)">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
+              <path d="M16 6h2v12h-2zm-10 12 8.5-6L6 6z" />
+            </svg>
+          </button>
+
+          <button id="repeatBtn" class="icon-btn" type="button" title="Repeat Mode: Off" aria-pressed="false">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="17 1 21 5 17 9" />
+              <path d="M3 11V9a4 4 0 0 1 4-4h14" />
+              <polyline points="7 23 3 19 7 15" />
+              <path d="M21 13v2a4 4 0 0 1-4 4H3" />
+            </svg>
+            <span class="repeat-badge" id="repeatOneBadge" hidden>1</span>
+          </button>
+        </div>
+
+        <!-- Volume Control -->
+        <div class="volume-row">
+          <button id="muteBtn" class="icon-btn small" type="button" title="Mute / Unmute">
+            <svg id="volHighIcon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+              <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
+              <path d="M19.07 4.93a10 10 0 0 1 0 14.14" />
+            </svg>
+            <svg id="volMuteIcon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" hidden>
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+              <line x1="23" y1="9" x2="17" y2="15" />
+              <line x1="17" y1="9" x2="23" y2="15" />
+            </svg>
+          </button>
+          <input id="volumeBar" class="range-slider volume-slider" type="range" min="0" max="1" step="0.01" value="0.85" aria-label="Volume" />
+          <span class="vol-percent" id="volPercent">85%</span>
+        </div>
+      </section>
+
+      <!-- Right Column: Playlist & File Dropper -->
+      <section class="playlist-card hover-section" aria-label="Playlist and Upload">
+        <div class="playlist-header">
+          <div>
+            <h3>Playlist Queue</h3>
+            <span class="track-count" id="trackCount">3 tracks</span>
+          </div>
+          <div class="search-wrap">
+            <input id="searchInput" type="search" placeholder="Filter tracks..." aria-label="Filter playlist tracks" />
+          </div>
+        </div>
+
+        <!-- Drag & Drop Upload Zone -->
+        <div id="dropZone" class="drop-zone" tabindex="0" role="button" aria-label="Drop MP3 files here or click to browse">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+            <polyline points="17 8 12 3 7 8" />
+            <line x1="12" y1="3" x2="12" y2="15" />
+          </svg>
+          <div>
+            <strong>Drop your MP3 / Audio files here</strong>
+            <span>or click to pick local songs from your device</span>
+          </div>
+        </div>
+
+        <!-- Optional Audio URL Loader -->
+        <form id="urlForm" class="url-form">
+          <input id="urlInput" type="url" placeholder="Paste direct .mp3 / audio URL (optional)..." aria-label="Audio URL" />
+          <button type="submit">Add URL</button>
+        </form>
+
+        <!-- Track List -->
+        <ul id="playlistList" class="playlist-list"></ul>
+
+        <!-- Keyboard Shortcut Hints -->
+        <footer class="shortcuts-footer">
+          <span><kbd>Space</kbd> Play/Pause</span>
+          <span><kbd>←</kbd><kbd>→</kbd> Seek</span>
+          <span><kbd>N</kbd>/<kbd>P</kbd> Next/Prev</span>
+        </footer>
+      </section>
+    </main>
+  </div>
+
+  <audio id="audioPlayer" preload="metadata"></audio>
+  <script src="app.js"></script>
+</body>
+</html>
