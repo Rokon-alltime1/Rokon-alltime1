@@ -11,10 +11,14 @@
     <style>
       .sans { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; }
       .mono { font-family: 'JetBrains Mono', 'Fira Code', 'SFMono-Regular', Consolas, monospace; }
+      .proj-card { transition: stroke 0.25s ease, filter 0.25s ease; }
+      .proj-arrow { transition: transform 0.25s ease; }
+      svg:hover .proj-card { stroke: #38BDF8; filter: brightness(1.12); }
+      svg:hover .proj-arrow { transform: translateX(4px); }
     </style>
   </defs>
 
-  <rect x="1" y="1" width="413" height="166" rx="14" fill="url(#p1Bg)" stroke="#1E293B" stroke-width="1.3" />
+  <rect x="1" y="1" width="413" height="166" rx="14" fill="url(#p1Bg)" stroke="#1E293B" stroke-width="1.3" class="proj-card" />
   <rect x="1" y="1" width="413" height="4" rx="2" fill="url(#p1Accent)" />
 
   <!-- Repo Icon -->
@@ -31,5 +35,5 @@
 
   <circle cx="30" cy="144" r="5" fill="#FACC15" />
   <text x="42" y="148" class="mono" fill="#CBD5E1" font-size="11.5" font-weight="600">JavaScript · HTML · CSS</text>
-  <text x="391" y="148" class="sans" fill="#38BDF8" font-size="12" font-weight="600" text-anchor="end">View Repo →</text>
+  <text x="391" y="148" class="sans proj-arrow" fill="#38BDF8" font-size="12" font-weight="600" text-anchor="end">View Repo →</text>
 </svg>

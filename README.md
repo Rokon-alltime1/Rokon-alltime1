@@ -45,6 +45,12 @@
 
 ### 🚀 Featured Projects
 
+<div align="center">
+  <a href="https://rokon-alltime1.github.io/Rokon-alltime1/mp3-player/">
+    <img src="./assets/project-mp3-player.svg" alt="Launch PulseWave MP3 Player" width="100%" />
+  </a>
+</div>
+
 <p align="center">
   <a href="https://github.com/Rokon-alltime1/LUSID-HOME">
     <img src="./assets/project-lusid-home.svg" alt="LUSID-HOME Repository" width="49%" />

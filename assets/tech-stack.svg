@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 850 220" width="850" height="220" role="img" aria-label="Tech Stack and Design Toolkit">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 850 220" width="850" height="220" role="img" aria-label="Tech Stack and Design Toolkit" class="tech-svg">
   <defs>
     <linearGradient id="tsBg" x1="0%" y1="0%" x2="100%" y2="100%">
       <stop offset="0%" stop-color="#0B1120" />
@@ -12,6 +12,10 @@
     <style>
       .sans { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; }
       .mono { font-family: 'JetBrains Mono', 'Fira Code', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace; }
+      .skill-tile { transition: transform 0.25s ease, filter 0.25s ease; transform-box: fill-box; transform-origin: center; cursor: pointer; }
+      .skill-tile:hover { transform: translateY(-4px) scale(1.03); filter: drop-shadow(0 6px 14px rgba(56, 189, 248, 0.22)); }
+      .skill-tile rect.tile-bg { transition: stroke 0.25s ease, fill 0.25s ease; }
+      .skill-tile:hover rect.tile-bg { stroke: #38BDF8; fill: #172033; }
     </style>
   </defs>
 
@@ -22,61 +26,69 @@
   <rect x="708" y="16" width="116" height="24" rx="12" fill="#131C2E" stroke="#38BDF8" stroke-opacity="0.35" stroke-width="1" />
   <text x="766" y="32" class="mono" fill="#7DD3FC" font-size="10.5" font-weight="600" text-anchor="middle">Front-End &amp; UI</text>
 
-  <!-- Row 1: 4 tiles (width 188, gap 15, start x=26) -->
-  <!-- Tile 1: HTML5 -->
-  <rect x="26" y="54" width="188" height="66" rx="12" fill="#131C2E" stroke="#1E293B" stroke-width="1.1" />
-  <rect x="38" y="68" width="38" height="38" rx="9" fill="#E34F26" fill-opacity="0.16" stroke="#E34F26" stroke-opacity="0.45" stroke-width="1" />
-  <text x="57" y="92" class="mono" fill="#FB923C" font-size="13" font-weight="800" text-anchor="middle">H5</text>
-  <text x="88" y="83" class="sans" fill="#F8FAFC" font-size="13.5" font-weight="700">HTML5</text>
-  <text x="88" y="100" class="sans" fill="#94A3B8" font-size="11">Semantic Structure</text>
+  <!-- Row 1 -->
+  <g class="skill-tile">
+    <rect x="26" y="54" width="188" height="66" rx="12" fill="#131C2E" stroke="#1E293B" stroke-width="1.1" class="tile-bg" />
+    <rect x="38" y="68" width="38" height="38" rx="9" fill="#E34F26" fill-opacity="0.16" stroke="#E34F26" stroke-opacity="0.45" stroke-width="1" />
+    <text x="57" y="92" class="mono" fill="#FB923C" font-size="13" font-weight="800" text-anchor="middle">H5</text>
+    <text x="88" y="83" class="sans" fill="#F8FAFC" font-size="13.5" font-weight="700">HTML5</text>
+    <text x="88" y="100" class="sans" fill="#94A3B8" font-size="11">Semantic Structure</text>
+  </g>
 
-  <!-- Tile 2: CSS3 -->
-  <rect x="229" y="54" width="188" height="66" rx="12" fill="#131C2E" stroke="#1E293B" stroke-width="1.1" />
-  <rect x="241" y="68" width="38" height="38" rx="9" fill="#38BDF8" fill-opacity="0.16" stroke="#38BDF8" stroke-opacity="0.45" stroke-width="1" />
-  <text x="260" y="92" class="mono" fill="#38BDF8" font-size="13" font-weight="800" text-anchor="middle">C3</text>
-  <text x="291" y="83" class="sans" fill="#F8FAFC" font-size="13.5" font-weight="700">CSS3</text>
-  <text x="291" y="100" class="sans" fill="#94A3B8" font-size="11">Flexbox · Grid · Style</text>
+  <g class="skill-tile">
+    <rect x="229" y="54" width="188" height="66" rx="12" fill="#131C2E" stroke="#1E293B" stroke-width="1.1" class="tile-bg" />
+    <rect x="241" y="68" width="38" height="38" rx="9" fill="#38BDF8" fill-opacity="0.16" stroke="#38BDF8" stroke-opacity="0.45" stroke-width="1" />
+    <text x="260" y="92" class="mono" fill="#38BDF8" font-size="13" font-weight="800" text-anchor="middle">C3</text>
+    <text x="291" y="83" class="sans" fill="#F8FAFC" font-size="13.5" font-weight="700">CSS3</text>
+    <text x="291" y="100" class="sans" fill="#94A3B8" font-size="11">Flexbox · Grid · Style</text>
+  </g>
 
-  <!-- Tile 3: JavaScript -->
-  <rect x="432" y="54" width="188" height="66" rx="12" fill="#131C2E" stroke="#1E293B" stroke-width="1.1" />
-  <rect x="444" y="68" width="38" height="38" rx="9" fill="#FACC15" fill-opacity="0.16" stroke="#FACC15" stroke-opacity="0.45" stroke-width="1" />
-  <text x="463" y="92" class="mono" fill="#FDE047" font-size="13" font-weight="800" text-anchor="middle">JS</text>
-  <text x="494" y="83" class="sans" fill="#F8FAFC" font-size="13.5" font-weight="700">JavaScript</text>
-  <text x="494" y="100" class="sans" fill="#94A3B8" font-size="11">DOM &amp; Interactivity</text>
+  <g class="skill-tile">
+    <rect x="432" y="54" width="188" height="66" rx="12" fill="#131C2E" stroke="#1E293B" stroke-width="1.1" class="tile-bg" />
+    <rect x="444" y="68" width="38" height="38" rx="9" fill="#FACC15" fill-opacity="0.16" stroke="#FACC15" stroke-opacity="0.45" stroke-width="1" />
+    <text x="463" y="92" class="mono" fill="#FDE047" font-size="13" font-weight="800" text-anchor="middle">JS</text>
+    <text x="494" y="83" class="sans" fill="#F8FAFC" font-size="13.5" font-weight="700">JavaScript</text>
+    <text x="494" y="100" class="sans" fill="#94A3B8" font-size="11">DOM &amp; Interactivity</text>
+  </g>
 
-  <!-- Tile 4: Bootstrap 5 -->
-  <rect x="635" y="54" width="188" height="66" rx="12" fill="#131C2E" stroke="#1E293B" stroke-width="1.1" />
-  <rect x="647" y="68" width="38" height="38" rx="9" fill="#8B5CF6" fill-opacity="0.18" stroke="#8B5CF6" stroke-opacity="0.45" stroke-width="1" />
-  <text x="666" y="92" class="mono" fill="#C4B5FD" font-size="13" font-weight="800" text-anchor="middle">B5</text>
-  <text x="697" y="83" class="sans" fill="#F8FAFC" font-size="13.5" font-weight="700">Bootstrap 5</text>
-  <text x="697" y="100" class="sans" fill="#94A3B8" font-size="11">Responsive Systems</text>
+  <g class="skill-tile">
+    <rect x="635" y="54" width="188" height="66" rx="12" fill="#131C2E" stroke="#1E293B" stroke-width="1.1" class="tile-bg" />
+    <rect x="647" y="68" width="38" height="38" rx="9" fill="#8B5CF6" fill-opacity="0.18" stroke="#8B5CF6" stroke-opacity="0.45" stroke-width="1" />
+    <text x="666" y="92" class="mono" fill="#C4B5FD" font-size="13" font-weight="800" text-anchor="middle">B5</text>
+    <text x="697" y="83" class="sans" fill="#F8FAFC" font-size="13.5" font-weight="700">Bootstrap 5</text>
+    <text x="697" y="100" class="sans" fill="#94A3B8" font-size="11">Responsive Systems</text>
+  </g>
 
   <!-- Row 2 -->
-  <!-- Tile 5: Responsive UI -->
-  <rect x="26" y="132" width="188" height="66" rx="12" fill="#131C2E" stroke="#1E293B" stroke-width="1.1" />
-  <rect x="38" y="146" width="38" height="38" rx="9" fill="#22D3EE" fill-opacity="0.15" stroke="#22D3EE" stroke-opacity="0.42" stroke-width="1" />
-  <text x="57" y="170" class="mono" fill="#67E8F9" font-size="12" font-weight="800" text-anchor="middle">UI</text>
-  <text x="88" y="161" class="sans" fill="#F8FAFC" font-size="13.5" font-weight="700">Responsive UI</text>
-  <text x="88" y="178" class="sans" fill="#94A3B8" font-size="11">Mobile-First Layouts</text>
+  <g class="skill-tile">
+    <rect x="26" y="132" width="188" height="66" rx="12" fill="#131C2E" stroke="#1E293B" stroke-width="1.1" class="tile-bg" />
+    <rect x="38" y="146" width="38" height="38" rx="9" fill="#22D3EE" fill-opacity="0.15" stroke="#22D3EE" stroke-opacity="0.42" stroke-width="1" />
+    <text x="57" y="170" class="mono" fill="#67E8F9" font-size="12" font-weight="800" text-anchor="middle">UI</text>
+    <text x="88" y="161" class="sans" fill="#F8FAFC" font-size="13.5" font-weight="700">Responsive UI</text>
+    <text x="88" y="178" class="sans" fill="#94A3B8" font-size="11">Mobile-First Layouts</text>
+  </g>
 
-  <!-- Tile 6: Typography -->
-  <rect x="229" y="132" width="188" height="66" rx="12" fill="#131C2E" stroke="#1E293B" stroke-width="1.1" />
-  <rect x="241" y="146" width="38" height="38" rx="9" fill="#F472B6" fill-opacity="0.15" stroke="#F472B6" stroke-opacity="0.42" stroke-width="1" />
-  <text x="260" y="170" class="sans" fill="#F9A8D4" font-size="14" font-weight="800" text-anchor="middle">Aa</text>
-  <text x="291" y="161" class="sans" fill="#F8FAFC" font-size="13.5" font-weight="700">Google Fonts</text>
-  <text x="291" y="178" class="sans" fill="#94A3B8" font-size="11">Clean Typography</text>
+  <g class="skill-tile">
+    <rect x="229" y="132" width="188" height="66" rx="12" fill="#131C2E" stroke="#1E293B" stroke-width="1.1" class="tile-bg" />
+    <rect x="241" y="146" width="38" height="38" rx="9" fill="#F472B6" fill-opacity="0.15" stroke="#F472B6" stroke-opacity="0.42" stroke-width="1" />
+    <text x="260" y="170" class="sans" fill="#F9A8D4" font-size="14" font-weight="800" text-anchor="middle">Aa</text>
+    <text x="291" y="161" class="sans" fill="#F8FAFC" font-size="13.5" font-weight="700">Google Fonts</text>
+    <text x="291" y="178" class="sans" fill="#94A3B8" font-size="11">Clean Typography</text>
+  </g>
 
-  <!-- Tile 7: Font Awesome -->
-  <rect x="432" y="132" width="188" height="66" rx="12" fill="#131C2E" stroke="#1E293B" stroke-width="1.1" />
-  <rect x="444" y="146" width="38" height="38" rx="9" fill="#818CF8" fill-opacity="0.16" stroke="#818CF8" stroke-opacity="0.45" stroke-width="1" />
-  <text x="463" y="170" class="mono" fill="#A5B4FC" font-size="13" font-weight="800" text-anchor="middle">FA</text>
-  <text x="494" y="161" class="sans" fill="#F8FAFC" font-size="13.5" font-weight="700">Font Awesome</text>
-  <text x="494" y="178" class="sans" fill="#94A3B8" font-size="11">Vector Iconography</text>
+  <g class="skill-tile">
+    <rect x="432" y="132" width="188" height="66" rx="12" fill="#131C2E" stroke="#1E293B" stroke-width="1.1" class="tile-bg" />
+    <rect x="444" y="146" width="38" height="38" rx="9" fill="#818CF8" fill-opacity="0.16" stroke="#818CF8" stroke-opacity="0.45" stroke-width="1" />
+    <text x="463" y="170" class="mono" fill="#A5B4FC" font-size="13" font-weight="800" text-anchor="middle">FA</text>
+    <text x="494" y="161" class="sans" fill="#F8FAFC" font-size="13.5" font-weight="700">Font Awesome</text>
+    <text x="494" y="178" class="sans" fill="#94A3B8" font-size="11">Vector Iconography</text>
+  </g>
 
-  <!-- Tile 8: Git & GitHub -->
-  <rect x="635" y="132" width="188" height="66" rx="12" fill="#131C2E" stroke="#1E293B" stroke-width="1.1" />
-  <rect x="647" y="146" width="38" height="38" rx="9" fill="#34D399" fill-opacity="0.15" stroke="#34D399" stroke-opacity="0.42" stroke-width="1" />
-  <text x="666" y="170" class="mono" fill="#6EE7B7" font-size="12" font-weight="800" text-anchor="middle">Git</text>
-  <text x="697" y="161" class="sans" fill="#F8FAFC" font-size="13.5" font-weight="700">Git &amp; GitHub</text>
-  <text x="697" y="178" class="sans" fill="#94A3B8" font-size="11">Repos &amp; GitHub Pages</text>
+  <g class="skill-tile">
+    <rect x="635" y="132" width="188" height="66" rx="12" fill="#131C2E" stroke="#1E293B" stroke-width="1.1" class="tile-bg" />
+    <rect x="647" y="146" width="38" height="38" rx="9" fill="#34D399" fill-opacity="0.15" stroke="#34D399" stroke-opacity="0.42" stroke-width="1" />
+    <text x="666" y="170" class="mono" fill="#6EE7B7" font-size="12" font-weight="800" text-anchor="middle">Git</text>
+    <text x="697" y="161" class="sans" fill="#F8FAFC" font-size="13.5" font-weight="700">Git &amp; GitHub</text>
+    <text x="697" y="178" class="sans" fill="#94A3B8" font-size="11">Repos &amp; GitHub Pages</text>
+  </g>
 </svg>

@@ -24,14 +24,17 @@
     </clipPath>
     <style>
       .sans { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; }
+      .ft-border, .ft-wave { transition: opacity 0.3s ease, stroke-width 0.3s ease; }
+      svg:hover .ft-border { stroke-width: 2; }
+      svg:hover .ft-wave { opacity: 1.35; }
     </style>
   </defs>
 
   <g clip-path="url(#ftClip)">
     <rect x="0" y="0" width="850" height="120" fill="url(#ftBg)" />
-    <path d="M 0 82 C 180 56, 330 108, 510 78 C 660 54, 760 92, 850 68 L 850 120 L 0 120 Z" fill="url(#ftWave)" />
+    <path d="M 0 82 C 180 56, 330 108, 510 78 C 660 54, 760 92, 850 68 L 850 120 L 0 120 Z" fill="url(#ftWave)" class="ft-wave" />
     <text x="425" y="48" class="sans" fill="url(#ftTextGrad)" font-size="18" font-weight="800" text-anchor="middle">Thanks for visiting my profile!</text>
     <text x="425" y="74" class="sans" fill="#94A3B8" font-size="13" text-anchor="middle">Star a repository if you find something useful · Always open to building together</text>
   </g>
-  <rect x="1" y="1" width="848" height="118" rx="16" fill="none" stroke="url(#ftBorder)" stroke-width="1.3" />
+  <rect x="1" y="1" width="848" height="118" rx="16" fill="none" stroke="url(#ftBorder)" stroke-width="1.3" class="ft-border" />
 </svg>
